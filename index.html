@@ -1,22 +1,1932 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/jpeg" href="/assets/aistudio/Marcas-07_68a5121c.jpg" />
-    <title>Fundo Fixo (ACB) — Gestão & Prestação de Contas</title>
-    <meta name="description" content="Sistema de Gestão e Prestação de Contas de Fundo Fixo para a Associação Comercial da Bahia." />
-    <meta property="og:title" content="Fundo Fixo (ACB) — Gestão & Prestação de Contas" />
-    <meta property="og:description" content="Sistema de Gestão e Prestação de Contas de Fundo Fixo para a Associação Comercial da Bahia." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundo Fixo (ACB) — Gestão & Prestação de Contas</title>
+  <style>
+    :root {
+      --acb-navy: #003d7a;
+      --acb-navy-dark: #002d5a;
+      --bg-canvas: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--acb-navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Preserva integralmente a proporção e características originais da logo */
+    .brand img {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 52px;
+      padding: 0 12px;
+      border: 1.5px dashed #93c5fd;
+      border-radius: var(--radius-sm);
+      background: #eff6ff;
+      color: var(--acb-navy);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .logo-upload-btn:hover {
+      background: #dbeafe;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 32px;
+      background-color: var(--border-strong);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .nav-link:hover {
+      color: var(--acb-navy);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--acb-navy);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--acb-navy-dark); }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .btn-dark:hover { background: #1e293b; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+
+    .btn-soft {
+      background: #eff6ff;
+      color: var(--acb-navy);
+      border-color: #bfdbfe;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .btn-soft:hover { background: #dbeafe; }
+
+    .btn-icon {
+      background: transparent;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:hover { background: #f1f5f9; color: var(--acb-navy); }
+    .btn-icon.danger:hover { background: var(--rose-bg); color: var(--rose); }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      font-weight: 600;
+    }
+
+    .input, .select {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+
+    .input:focus, .select:focus {
+      outline: 2px solid var(--acb-navy);
+      outline-offset: 1px;
+    }
+
+    .input-sm { width: 112px; font-family: var(--font-mono); }
+    .input-amber { border-color: #fcd34d; background: #fffbeb; }
+
+    .label-inline {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .kpi-tag { font-weight: 600; }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--acb-navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Analytics 2-col */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .donut-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+      pointer-events: none;
+      max-width: 100px;
+    }
+
+    .donut-center-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .donut-center-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .legend-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px 0 0 0;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .summary-3col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      margin: 12px 0 18px 0;
+    }
+
+    .summary-3col span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .summary-3col strong {
+      display: block;
+      font-size: 18px;
+      margin-top: 4px;
+    }
+
+    .reimb-bar {
+      width: 100%;
+      height: 22px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0;
+    }
+
+    .reimb-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .reimb-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid;
+    }
+
+    .reimb-paid { background: var(--emerald-bg); border-color: var(--emerald-border); color: #065f46; }
+    .reimb-pending { background: var(--amber-bg); border-color: var(--amber-border); color: #92400e; }
+
+    .note-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Table Section */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    table.ledger thead th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.ledger tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    table.ledger tbody tr:hover { background: #f8fafc; }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .text-rose { color: var(--rose); }
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-navy { color: var(--acb-navy); }
+    .fw-600 { font-weight: 600; color: var(--text-primary); }
+
+    .reimb-select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-secondary);
+    }
+    .reimb-select.pending { background: var(--amber-bg); border-color: #fcd34d; color: #92400e; font-weight: 600; }
+    .reimb-select.paid { background: var(--emerald-bg); border-color: #6ee7b7; color: #065f46; font-weight: 600; }
+
+    .empty-box {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal.modal-lg { max-width: 880px; }
+
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field .input, .field .select { width: 100%; }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .type-btn {
+      padding: 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .type-btn.active-out { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); }
+    .type-btn.active-in { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .dropzone:hover { background: #f8fafc; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* A4 Preview Box */
+    .a4-preview-frame {
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .a4-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 20px;
+      min-width: 640px;
+      font-size: 11px;
+      color: var(--text-primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.25);
+      z-index: 100;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.error { background: #991b1b; }
+
+    /* Printable A4 Sheet */
+    #printableReport { display: none; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analytics-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid, .form-grid-2, .summary-3col, .reimb-cards { grid-template-columns: 1fr; }
+      .topbar-inner, .container { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      html, body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      #printableReport {
+        display: block !important;
+        width: 100%;
+        color: #0f172a;
+      }
+      #printableReport table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      #printableReport th, #printableReport td {
+        overflow-wrap: anywhere;
+      }
+      #printableReport tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell no-print">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span id="headerLogoSlot" title="Clique para alterar ou carregar a logo oficial ACB"></span>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <a href="#visao-geral" class="brand-title" style="text-decoration:none; color:inherit;" onclick="scrollToId(event, 'visao-geral')">Fundo Fixo</a>
+        </div>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <button type="button" class="nav-link" onclick="scrollToId(event, 'visao-geral')">Visão Geral</button>
+          <button type="button" class="nav-link" onclick="scrollToId(event, 'analise')">Reembolsos</button>
+          <button type="button" class="nav-link" onclick="scrollToId(event, 'movimentacoes')">Movimentações</button>
+          <button type="button" class="nav-link" onclick="openPrintModal()">Fechamento</button>
+          <button type="button" class="nav-link" onclick="openModal('backupModal')">Backup</button>
+        </nav>
+
+        <button type="button" class="btn btn-primary" onclick="openTransactionModal()">
+          + Nova Movimentação
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <p id="syncStatus" role="status" aria-live="polite" style="font-size:12px; margin:12px 0; color:#64748b;">Conectando ao salvamento compartilhado…</p>
+      <!-- Period & Ceiling Controls -->
+      <section id="visao-geral" class="card controls-bar">
+        <div class="controls-group">
+          <label for="monthFilter" class="label-inline">Mês de referência</label>
+          <input type="month" id="monthFilter" class="input tabular" onchange="renderAll()" />
+          <div class="segmented" role="group" aria-label="Atalhos de período">
+            <button type="button" class="seg-btn" data-period="2026-11" onclick="setPeriod('2026-11')">Nov/26</button>
+            <button type="button" class="seg-btn" data-period="2026-10" onclick="setPeriod('2026-10')">Out/26</button>
+            <button type="button" class="seg-btn" data-period="" onclick="setPeriod('')">Todos</button>
+          </div>
+        </div>
+
+        <form class="controls-group" onsubmit="saveSettings(event)">
+          <label for="fundLimitInput" class="label-inline">Teto fixo (R$)</label>
+          <input type="number" step="0.01" min="0" id="fundLimitInput" class="input input-sm" required />
+
+          <label for="fundComplementInput" class="label-inline text-amber">Complementar (R$)</label>
+          <input type="number" step="0.01" min="0" id="fundComplementInput" class="input input-sm input-amber" />
+
+          <button type="submit" class="btn btn-dark">Salvar valores</button>
+        </form>
+      </section>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Indicadores do mês">
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Saldo disponível</span>
+            <span id="kpiBalanceTag" class="kpi-tag text-navy">Regular</span>
+          </div>
+          <div>
+            <div id="kpiBalance" class="kpi-value tabular">R$ 0,00</div>
+            <div id="kpiBalanceSub" class="kpi-sub tabular">Teto total: R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Reembolsado aos funcionários</span>
+            <span class="kpi-tag text-emerald">Quitado</span>
+          </div>
+          <div>
+            <div id="kpiReimbPaid" class="kpi-value tabular text-emerald">R$ 0,00</div>
+            <div id="kpiReimbPending" class="kpi-sub tabular text-amber">A reembolsar: R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Total de despesas</span>
+            <span class="kpi-tag text-rose">Saídas</span>
+          </div>
+          <div>
+            <div id="kpiOutflows" class="kpi-value tabular text-rose">R$ 0,00</div>
+            <div id="kpiPendingReceipts" class="kpi-sub">0 comprovante(s) pendente(s)</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Utilização do teto total</span>
+            <span id="kpiUsageTag" class="kpi-tag">Dentro do limite</span>
+          </div>
+          <div>
+            <div id="kpiUsage" class="kpi-value tabular">0,0%</div>
+            <div class="progress-track">
+              <div id="kpiProgressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Section -->
+      <section id="analise" class="analytics-grid">
+        <!-- SVG Donut -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h2 class="section-title">Despesas por categoria</h2>
+            <span id="categoryGroupCount" class="tabular" style="font-size:12px; color:var(--text-muted);">0 grupo(s)</span>
+          </div>
+          <div id="donutContainer"></div>
+        </div>
+
+        <!-- Fund Summary & Reimbursements -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h2 class="section-title">Composição do teto e suplementação</h2>
+            <div class="summary-3col">
+              <div>
+                <span>Teto fixo regular</span>
+                <strong id="sumBaseLimit" class="tabular">R$ 0,00</strong>
+              </div>
+              <div>
+                <span class="text-amber">Fundo complementar</span>
+                <strong id="sumComplement" class="tabular text-amber">R$ 0,00</strong>
+              </div>
+              <div>
+                <span class="text-navy">Teto operacional total</span>
+                <strong id="sumTotalCeiling" class="tabular text-navy">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 class="section-title" style="font-size:14px;">Reembolsos aos funcionários</h3>
+                <p style="margin:2px 0 0 0; font-size:12px; color:var(--text-muted);">Valores integrais das despesas do mês conforme devolução ao colaborador.</p>
+              </div>
+              <span id="reimbTotalLabel" class="tabular" style="font-size:12px; color:var(--text-secondary);">Total envolvido: R$ 0,00</span>
+            </div>
+            <div id="reimbChartArea"></div>
+          </div>
+
+          <div class="note-box">
+            <strong>Orientação operacional:</strong> Selecione o mês de referência acima para auditar comprovantes do período. Em demandas extraordinárias, ajuste o Fundo Complementar para ampliar a margem temporária do caixa.
+          </div>
+        </div>
+      </section>
+
+      <!-- Transactions Table -->
+      <section id="movimentacoes" class="table-card">
+        <div class="table-toolbar">
+          <div style="display:flex; align-items:baseline; gap:10px;">
+            <h2 class="section-title">Histórico de movimentações</h2>
+            <span id="txCountBadge" class="tabular" style="font-size:12px; color:var(--text-muted);">0 registro(s)</span>
+          </div>
+
+          <div class="controls-group">
+            <div class="segmented" role="group" aria-label="Filtrar por tipo">
+              <button type="button" class="seg-btn active" data-type="ALL" onclick="setTypeFilter('ALL')">Todos</button>
+              <button type="button" class="seg-btn" data-type="OUT" onclick="setTypeFilter('OUT')">Saídas</button>
+              <button type="button" class="seg-btn" data-type="IN" onclick="setTypeFilter('IN')">Entradas</button>
+            </div>
+
+            <input type="text" id="searchInput" class="input" placeholder="Buscar descrição ou solicitante..." oninput="renderAll()" />
+
+            <select id="categoryFilter" class="select" onchange="renderAll()">
+              <option value="ALL">Todas as categorias</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Copa">Copa</option>
+              <option value="Transporte/Combustível">Transporte/Combustível</option>
+              <option value="Material de Escritório">Material de Escritório</option>
+              <option value="Manutenção/Serviços">Manutenção/Serviços</option>
+              <option value="Correios/Logística">Correios/Logística</option>
+              <option value="Aporte/Reembolso">Aporte/Reembolso</option>
+              <option value="Fundo Complementar">Fundo Complementar</option>
+              <option value="Outros">Outros</option>
+            </select>
+
+            <button type="button" class="btn btn-secondary" onclick="openPrintModal()">Imprimir fechamento</button>
+            <button type="button" class="btn btn-secondary" onclick="exportCSV()">Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição / Fornecedor</th>
+                <th>Categoria</th>
+                <th>Responsável</th>
+                <th class="text-right">Valor (R$)</th>
+                <th class="text-center">Comprovante</th>
+                <th class="text-right">Reembolso & Ações</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-box" style="display:none;"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Associação Comercial da Bahia — Gestão de Fundo Fixo e Prestação de Contas
+    </footer>
+  </div>
+
+  <!-- MODAL: Nova / Editar Movimentação -->
+  <div id="transactionModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="txModalTitle" class="modal-title">Nova movimentação</h3>
+        <button type="button" class="btn-icon" onclick="closeModal('transactionModal')" aria-label="Fechar">&#10005;</button>
+      </div>
+      <form class="modal-body" onsubmit="submitTransaction(event)">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label>Tipo de operação</label>
+          <div class="type-toggle">
+            <button type="button" id="btnTypeOut" class="type-btn active-out" onclick="setFormType('OUT')">Saída (Despesa)</button>
+            <button type="button" id="btnTypeIn" class="type-btn" onclick="setFormType('IN')">Entrada (Aporte)</button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="formDate">Data *</label>
+            <input type="date" id="formDate" class="input tabular" required />
+          </div>
+          <div class="field">
+            <label for="formAmount">Valor (R$) *</label>
+            <input type="number" step="0.01" min="0.01" id="formAmount" class="input tabular" placeholder="0,00" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="formDescription">Descrição / Estabelecimento *</label>
+          <input type="text" id="formDescription" class="input" placeholder="Ex: Café da copa, Papelaria, Sedex..." required />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="formCategory">Categoria *</label>
+            <select id="formCategory" class="select">
+              <option value="Alimentação">Alimentação</option>
+              <option value="Copa">Copa</option>
+              <option value="Transporte/Combustível">Transporte/Combustível</option>
+              <option value="Material de Escritório">Material de Escritório</option>
+              <option value="Manutenção/Serviços">Manutenção/Serviços</option>
+              <option value="Correios/Logística">Correios/Logística</option>
+              <option value="Fundo Complementar">Fundo Complementar</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="formRequester">Solicitante / Beneficiário *</label>
+            <input type="text" id="formRequester" class="input" placeholder="Ex: Carlos Eduardo" required />
+          </div>
+        </div>
+
+        <div id="reimbursementFieldWrap" class="field" style="background:#f8fafc; padding:12px; border:1px solid var(--border); border-radius:8px;">
+          <label for="formReimbursement">Reembolso ao funcionário</label>
+          <select id="formReimbursement" class="select">
+            <option value="UNREVIEWED">Não verificado</option>
+            <option value="NOT_APPLICABLE">Não se aplica</option>
+            <option value="PENDING">A reembolsar</option>
+            <option value="PAID">Reembolsado</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Anexar Nota Fiscal / Comprovante (opcional)</label>
+          <label class="dropzone" id="dropzoneLabel">
+            <span style="color:var(--acb-navy); font-weight:600;">Clique para selecionar imagem ou PDF</span><br />
+            <span>JPG, PNG ou PDF (máx. 3 MB)</span>
+            <input type="file" id="formReceiptInput" accept="image/*,.pdf" style="display:none;" onchange="handleReceiptUpload(event)" />
+          </label>
+          <div id="receiptPreviewChip" style="display:none; justify-content:space-between; align-items:center; background:#eff6ff; border:1px solid #bfdbfe; padding:8px 12px; border-radius:8px; font-size:12px;">
+            <span id="receiptPreviewName" style="font-weight:600; color:var(--acb-navy); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+            <button type="button" class="btn-icon danger" onclick="clearReceipt()">Remover</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('transactionModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Visualizador de Comprovante -->
+  <div id="receiptViewerModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3 id="receiptModalTitle" class="modal-title">Comprovante</h3>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a id="receiptDownloadLink" href="#" download="comprovante" class="btn btn-secondary">Baixar</a>
+          <button type="button" class="btn-icon" onclick="closeModal('receiptViewerModal')" aria-label="Fechar">&#10005;</button>
+        </div>
+      </div>
+      <div id="receiptViewerBody" class="modal-body" style="background:#f8fafc; align-items:center; justify-content:center; min-height:320px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Fechamento e Pré-visualização A4 -->
+  <div id="printModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3 class="modal-title">Fechamento e prestação de contas</h3>
+        <button type="button" class="btn-icon" onclick="closeModal('printModal')" aria-label="Fechar">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="closingDateInput">Data de fechamento do fundo fixo</label>
+            <input type="date" id="closingDateInput" class="input tabular" oninput="renderPrintPreview()" />
+          </div>
+          <div class="field">
+            <label for="closingResponsibleInput">Nome do responsável / Tesoureiro</label>
+            <input type="text" id="closingResponsibleInput" class="input" value="Maria Souza — Tesouraria ACB" oninput="renderPrintPreview()" />
+          </div>
+        </div>
+        <div class="a4-preview-frame">
+          <div id="a4PreviewSheet" class="a4-sheet"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('printModal')">Cancelar</button>
+          <button type="button" class="btn btn-primary" onclick="triggerPrint()">Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup -->
+  <div id="backupModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">Backup e restauração</h3>
+        <button type="button" class="btn-icon" onclick="closeModal('backupModal')" aria-label="Fechar">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Logo Oficial ACB (Marcas-07.jpg)</label>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-soft" style="flex:1; padding:10px;" onclick="document.getElementById('logoFileInput').click()">Selecionar arquivo da logo</button>
+            <button type="button" class="btn btn-secondary" onclick="clearSavedLogo()">Remover</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Exportar backup completo (.json)</label>
+          <button type="button" class="btn btn-soft" style="width:100%; padding:10px;" onclick="exportJSON()">Baixar arquivo de backup (.json)</button>
+        </div>
+        <div class="field">
+          <label>Importar backup (.json)</label>
+          <label class="dropzone">
+            <span style="color:var(--acb-navy); font-weight:600;">Clique para selecionar o arquivo .json</span>
+            <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          </label>
+        </div>
+        <div class="field" style="padding-top:10px; border-top:1px solid #f1f5f9;">
+          <label>Ambiente de demonstração</label>
+          <button type="button" class="btn btn-secondary" style="width:100%;" onclick="resetDemoData()">Restaurar dados iniciais da demonstração</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folha A4 para impressão -->
+  <div id="printableReport"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'fundo_fixo_acb_pure_html_v1';
+    const LOGO_STORAGE_KEY = 'fundo_fixo_acb_official_logo_v1';
+    const CHART_COLORS = ['#003d7a', '#059669', '#d97706', '#e11d48', '#0284c7', '#7c3aed', '#475569', '#0d9488'];
+    const REIMB_LABELS = {
+      UNREVIEWED: 'Não verificado',
+      NOT_APPLICABLE: 'Não se aplica',
+      PENDING: 'A reembolsar',
+      PAID: 'Reembolsado'
+    };
+
+    // Arquivo de imagem exato anexado (Marcas-07.jpg) preservando 100% de suas características originais
+    const ACB_OFFICIAL_LOGO_SRC = 'Marcas-07.jpg';
+
+    function getSavedLogoSrc() {
+      try {
+        return localStorage.getItem(LOGO_STORAGE_KEY) || ACB_OFFICIAL_LOGO_SRC;
+      } catch {
+        return ACB_OFFICIAL_LOGO_SRC;
+      }
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, String(reader.result || ''));
+          renderLogoSlots();
+          showToast('Logo oficial ACB aplicada com sucesso!');
+        } catch {
+          showToast('Não foi possível salvar a imagem no navegador.', true);
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function clearSavedLogo() {
+      try {
+        localStorage.removeItem(LOGO_STORAGE_KEY);
+      } catch {}
+      renderLogoSlots();
+      showToast('Logo redefinida para o arquivo local padrão.');
+    }
+
+    function showLogoUploadPrompt() {
+      const slot = document.getElementById('headerLogoSlot');
+      if (!slot) return;
+      slot.innerHTML = `<button type="button" class="logo-upload-btn" onclick="document.getElementById('logoFileInput').click()">+ Carregar Logo ACB</button>`;
+    }
+
+    function renderLogoSlots() {
+      const slot = document.getElementById('headerLogoSlot');
+      if (!slot) return;
+      const src = getSavedLogoSrc();
+      slot.innerHTML = `<img src="${src}" alt="ACB — Associação Comercial da Bahia" style="height:58px; width:auto; object-fit:contain; display:block; cursor:pointer;" onclick="document.getElementById('logoFileInput').click()" onerror="showLogoUploadPrompt()" />`;
+    }
+
+    function getReportLogoHTML() {
+      const src = getSavedLogoSrc();
+      return `<img src="${src}" alt="ACB — Associação Comercial da Bahia" style="height:64px; width:auto; object-fit:contain; display:block;" onerror="this.style.display='none'" />`;
+    }
+
+    function buildDemoReceiptSvg(title, emitter, cnpj, date, amount, docNumber) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="540" viewBox="0 0 460 540">
+        <rect width="460" height="540" fill="#f8fafc"/>
+        <rect x="24" y="20" width="412" height="500" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="24" y="20" width="412" height="66" rx="8" fill="#003d7a"/>
+        <rect x="24" y="74" width="412" height="12" fill="#003d7a"/>
+        <text x="46" y="50" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold">COMPROVANTE FISCAL DIGITAL</text>
+        <text x="46" y="68" fill="#bfdbfe" font-family="monospace" font-size="11">${escapeHTML(docNumber)}</text>
+        <text x="46" y="118" fill="#64748b" font-family="sans-serif" font-size="10" font-weight="bold">EMITENTE</text>
+        <text x="46" y="138" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">${escapeHTML(emitter)}</text>
+        <text x="46" y="158" fill="#475569" font-family="monospace" font-size="12">CNPJ: ${escapeHTML(cnpj)}</text>
+        <line x1="46" y1="180" x2="414" y2="180" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <text x="46" y="208" fill="#64748b" font-family="sans-serif" font-size="10" font-weight="bold">DESCRIÇÃO</text>
+        <text x="46" y="230" fill="#0f172a" font-family="sans-serif" font-size="13">${escapeHTML(title)}</text>
+        <text x="46" y="272" fill="#64748b" font-family="sans-serif" font-size="10" font-weight="bold">DATA</text>
+        <text x="46" y="292" fill="#0f172a" font-family="monospace" font-size="13">${escapeHTML(date)}</text>
+        <rect x="46" y="328" width="368" height="72" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/>
+        <text x="64" y="354" fill="#475569" font-family="sans-serif" font-size="11" font-weight="bold">VALOR TOTAL</text>
+        <text x="64" y="384" fill="#0f172a" font-family="monospace" font-size="22" font-weight="bold">${escapeHTML(amount)}</text>
+        <rect x="46" y="434" width="368" height="38" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="230" y="457" text-anchor="middle" fill="#065f46" font-family="sans-serif" font-size="11" font-weight="bold">CONFERIDO - PRESTAÇÃO DE CONTAS ACB</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function getDefaultState() {
+      return {
+        fundLimit: 2000,
+        fundComplement: 500,
+        transactions: [
+          {
+            id: 'acb-202611-01', date: '2026-11-03', type: 'IN', amount: 2000,
+            description: 'Reposição Mensal de Caixa — Tesouraria ACB', category: 'Aporte/Reembolso',
+            requester: 'Controladoria ACB', reimbursementStatus: 'NOT_APPLICABLE',
+            receipt: { name: 'comprovante_aporte_nov2026.svg', type: 'image', data: buildDemoReceiptSvg('Reposição Mensal de Caixa', 'Associação Comercial da Bahia', '15.106.473/0001-23', '03/11/2026', 'R$ 2.000,00', 'RECIBO 2026/11-01') }
+          },
+          {
+            id: 'acb-202611-02', date: '2026-11-04', type: 'OUT', amount: 148.9,
+            description: 'Café em grãos, açúcar e copos descartáveis — Copa Presidência', category: 'Copa',
+            requester: 'Mariana Costa', reimbursementStatus: 'NOT_APPLICABLE',
+            receipt: { name: 'nfce_copa_4021.svg', type: 'image', data: buildDemoReceiptSvg('Café em grãos e descartáveis', 'Atacadão Comércio Salvador Ltda.', '13.482.910/0001-88', '04/11/2026', 'R$ 148,90', 'NFC-e Nº 004.021') }
+          },
+          {
+            id: 'acb-202611-03', date: '2026-11-06', type: 'OUT', amount: 84.5,
+            description: 'Corrida aplicativo — Visita institucional SEBRAE Bahia', category: 'Transporte/Combustível',
+            requester: 'Carlos Eduardo', reimbursementStatus: 'PAID',
+            receipt: { name: 'recibo_transporte_0611.svg', type: 'image', data: buildDemoReceiptSvg('Deslocamento institucional SEBRAE', 'Mobilidade Urbana Digital S.A.', '17.895.646/0001-87', '06/11/2026', 'R$ 84,50', 'RECIBO #88412') }
+          },
+          {
+            id: 'acb-202611-04', date: '2026-11-09', type: 'OUT', amount: 236,
+            description: 'Papel A4, pastas catálogo e toners auxiliares', category: 'Material de Escritório',
+            requester: 'Fernanda Oliveira', reimbursementStatus: 'PENDING',
+            receipt: { name: 'danfe_papelaria_889.svg', type: 'image', data: buildDemoReceiptSvg('Papel A4 e material de expediente', 'Papelaria Praça Cairu Ltda.', '09.224.718/0001-19', '09/11/2026', 'R$ 236,00', 'DANFE Nº 000.889') }
+          },
+          {
+            id: 'acb-202611-05', date: '2026-11-11', type: 'OUT', amount: 320,
+            description: 'Reparo emergencial fechadura Auditório Palácio da Associação', category: 'Manutenção/Serviços',
+            requester: 'Roberto Nascimento', reimbursementStatus: 'NOT_APPLICABLE',
+            receipt: { name: 'nfse_chaveiro_112.svg', type: 'image', data: buildDemoReceiptSvg('Reparo fechadura Auditório', 'Chaveiro & Serralheria Bahia ME', '21.334.502/0001-54', '11/11/2026', 'R$ 320,00', 'NFS-e Nº 2026/112') }
+          },
+          {
+            id: 'acb-202611-06', date: '2026-11-13', type: 'OUT', amount: 112.4,
+            description: 'Sedex e envio de convites oficiais — Diretoria Executiva', category: 'Correios/Logística',
+            requester: 'Luciana Mendes', reimbursementStatus: 'PAID',
+            receipt: { name: 'recibo_correios_77419.svg', type: 'image', data: buildDemoReceiptSvg('Postagem Sedex convites oficiais', 'ECT Agência Comércio', '34.028.316/0008-94', '13/11/2026', 'R$ 112,40', 'COMPROVANTE 77419') }
+          },
+          {
+            id: 'acb-202611-07', date: '2026-11-15', type: 'OUT', amount: 194.8,
+            description: 'Coffee break reunião extraordinária Câmara Empresarial', category: 'Alimentação',
+            requester: 'Carlos Eduardo', reimbursementStatus: 'PENDING', receipt: null
+          },
+          {
+            id: 'acb-202611-08', date: '2026-11-16', type: 'OUT', amount: 67.2,
+            description: 'Pilhas alcalinas microfones e adaptadores HDMI', category: 'Outros',
+            requester: 'Roberto Nascimento', reimbursementStatus: 'UNREVIEWED', receipt: null
+          },
+          {
+            id: 'acb-202610-01', date: '2026-10-02', type: 'IN', amount: 2000,
+            description: 'Aporte Inicial Fundo Fixo — Outubro/2026', category: 'Aporte/Reembolso',
+            requester: 'Controladoria ACB', reimbursementStatus: 'NOT_APPLICABLE', receipt: null
+          },
+          {
+            id: 'acb-202610-02', date: '2026-10-08', type: 'OUT', amount: 418,
+            description: 'Lanche e água mineral — Fórum de Desenvolvimento Regional', category: 'Alimentação',
+            requester: 'Mariana Costa', reimbursementStatus: 'PAID', receipt: null
+          },
+          {
+            id: 'acb-202610-03', date: '2026-10-14', type: 'OUT', amount: 195.5,
+            description: 'Abastecimento veículo institucional — Agenda FIEB', category: 'Transporte/Combustível',
+            requester: 'Roberto Nascimento', reimbursementStatus: 'NOT_APPLICABLE', receipt: null
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let typeFilter = 'ALL';
+    let formType = 'OUT';
+    let pendingReceipt = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.transactions)) return parsed;
+        }
+      } catch {}
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+      if (typeof queueSave === 'function') {
+        queueSave();
+      }
+    }
+
+    function formatCurrency(val) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
+    }
+
+    function formatDateBR(str) {
+      if (!str) return '';
+      const p = str.split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : str;
+    }
+
+    function formatMonthLabel(monthKey) {
+      if (!monthKey) return 'Todos os períodos';
+      const [y, m] = monthKey.split('-').map(Number);
+      if (!y || !m) return monthKey;
+      const txt = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1));
+      return txt.charAt(0).toUpperCase() + txt.slice(1);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c] || c));
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast no-print show' + (isError ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = 'toast no-print'; }, 3500);
+    }
+
+    function scrollToId(e, id) {
+      if (e) e.preventDefault();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setPeriod(period) {
+      document.getElementById('monthFilter').value = period;
+      renderAll();
+    }
+
+    function setTypeFilter(type) {
+      typeFilter = type;
+      document.querySelectorAll('[data-type]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+      renderAll();
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      const lim = parseFloat(document.getElementById('fundLimitInput').value);
+      const comp = parseFloat(document.getElementById('fundComplementInput').value) || 0;
+      if (!Number.isFinite(lim) || lim < 0 || comp < 0) {
+        showToast('Informe valores válidos para teto fixo e complementar.', true);
+        return;
+      }
+      state.fundLimit = lim;
+      state.fundComplement = comp;
+      saveState();
+      renderAll();
+      showToast('Limites de teto atualizados.');
+    }
+
+    function getMonthTransactions() {
+      const m = document.getElementById('monthFilter').value;
+      return state.transactions.filter(t => !m || (t.date && t.date.startsWith(m)));
+    }
+
+    function getEffStatus(tx) {
+      if (tx.type !== 'OUT') return 'NOT_APPLICABLE';
+      return Object.prototype.hasOwnProperty.call(REIMB_LABELS, tx.reimbursementStatus) ? tx.reimbursementStatus : 'UNREVIEWED';
+    }
+
+    function renderAll() {
+      const selectedMonth = document.getElementById('monthFilter').value;
+      document.querySelectorAll('[data-period]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.period === selectedMonth);
+      });
+
+      if (document.activeElement.id !== 'fundLimitInput') document.getElementById('fundLimitInput').value = (state.fundLimit || 0).toFixed(2);
+      if (document.activeElement.id !== 'fundComplementInput') document.getElementById('fundComplementInput').value = (state.fundComplement || 0).toFixed(2);
+
+      const monthTxs = getMonthTransactions();
+      let totalIn = 0, totalOut = 0, pendingReceipts = 0, reimbPaid = 0, reimbPending = 0;
+
+      monthTxs.forEach(t => {
+        const val = t.amount || 0;
+        if (t.type === 'IN') totalIn += val;
+        else {
+          totalOut += val;
+          if (!t.receipt) pendingReceipts++;
+          const st = getEffStatus(t);
+          if (st === 'PAID') reimbPaid += val;
+          if (st === 'PENDING') reimbPending += val;
+        }
+      });
+
+      const totalCeiling = (state.fundLimit || 0) + (state.fundComplement || 0);
+      const balance = totalCeiling - totalOut;
+      const usage = totalCeiling > 0 ? Math.min(100, Math.max(0, (totalOut / totalCeiling) * 100)) : 0;
+
+      // KPIs
+      const balEl = document.getElementById('kpiBalance');
+      balEl.textContent = formatCurrency(balance);
+      balEl.className = 'kpi-value tabular ' + (balance < 0 ? 'text-rose' : '');
+      const balTag = document.getElementById('kpiBalanceTag');
+      balTag.textContent = balance < 0 ? 'Excedido' : 'Regular';
+      balTag.className = 'kpi-tag ' + (balance < 0 ? 'text-rose' : 'text-navy');
+      document.getElementById('kpiBalanceSub').textContent = `Teto total: ${formatCurrency(totalCeiling)}`;
+
+      document.getElementById('kpiReimbPaid').textContent = formatCurrency(reimbPaid);
+      document.getElementById('kpiReimbPending').textContent = `A reembolsar: ${formatCurrency(reimbPending)}`;
+      document.getElementById('kpiOutflows').textContent = formatCurrency(totalOut);
+      document.getElementById('kpiPendingReceipts').textContent = pendingReceipts === 0 ? 'Todos os comprovantes anexados' : `${pendingReceipts} comprovante(s) pendente(s)`;
+
+      document.getElementById('kpiUsage').textContent = `${usage.toFixed(1)}%`;
+      document.getElementById('kpiUsageTag').textContent = usage >= 85 ? 'Atenção' : 'Dentro do limite';
+      document.getElementById('kpiUsageTag').className = 'kpi-tag ' + (usage >= 85 ? 'text-amber' : '');
+      const bar = document.getElementById('kpiProgressBar');
+      bar.style.width = `${usage}%`;
+      bar.style.background = usage >= 85 ? '#d97706' : 'var(--acb-navy)';
+
+      // Summary & Reimbursements
+      document.getElementById('sumBaseLimit').textContent = formatCurrency(state.fundLimit);
+      document.getElementById('sumComplement').textContent = formatCurrency(state.fundComplement);
+      document.getElementById('sumTotalCeiling').textContent = formatCurrency(totalCeiling);
+
+      const reimbSum = reimbPaid + reimbPending;
+      document.getElementById('reimbTotalLabel').textContent = `Total envolvido: ${formatCurrency(reimbSum)}`;
+      const reimbArea = document.getElementById('reimbChartArea');
+      if (reimbSum === 0) {
+        reimbArea.innerHTML = `<div style="margin-top:12px; padding:18px; text-align:center; background:#f8fafc; border:1px solid var(--border); border-radius:8px; font-size:12px; color:var(--text-muted);">Nenhum reembolso pago ou pendente neste período.</div>`;
+      } else {
+        const paidPct = (reimbPaid / reimbSum) * 100;
+        const pendPct = (reimbPending / reimbSum) * 100;
+        reimbArea.innerHTML = `
+          <div class="reimb-bar">
+            <div style="width:${paidPct}%; background:#059669;" title="Reembolsado"></div>
+            <div style="width:${pendPct}%; background:#f59e0b;" title="A reembolsar"></div>
+          </div>
+          <div class="reimb-cards">
+            <div class="reimb-box reimb-paid"><span>Reembolsado</span><strong class="tabular">${formatCurrency(reimbPaid)}</strong></div>
+            <div class="reimb-box reimb-pending"><span>A reembolsar</span><strong class="tabular">${formatCurrency(reimbPending)}</strong></div>
+          </div>
+        `;
+      }
+
+      renderDonut(monthTxs);
+      renderTable(monthTxs);
+    }
+
+    function renderDonut(monthTxs) {
+      const totals = {};
+      let grand = 0;
+      monthTxs.filter(t => t.type === 'OUT').forEach(t => {
+        const cat = t.category || 'Outros';
+        totals[cat] = (totals[cat] || 0) + (t.amount || 0);
+        grand += t.amount || 0;
+      });
+      const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+      document.getElementById('categoryGroupCount').textContent = `${entries.length} grupo(s)`;
+      const container = document.getElementById('donutContainer');
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="empty-box" style="padding:36px 12px;">Sem despesas no período</div>`;
+        return;
+      }
+
+      const r = 54;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      const circles = entries.map(([cat, amt], idx) => {
+        const pct = grand > 0 ? (amt / grand) * 100 : 0;
+        const len = (pct / 100) * circ;
+        const dash = `${len} ${circ - len}`;
+        const dashOffset = -offset;
+        offset += len;
+        const color = CHART_COLORS[idx % CHART_COLORS.length];
+        return `<circle cx="76" cy="76" r="${r}" fill="none" stroke="${color}" stroke-width="18" stroke-dasharray="${dash}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 76 76)"></circle>`;
+      }).join('');
+
+      const legend = entries.map(([cat, amt], idx) => {
+        const pct = grand > 0 ? Math.round((amt / grand) * 100) : 0;
+        const color = CHART_COLORS[idx % CHART_COLORS.length];
+        return `<li class="legend-item">
+          <span class="legend-left"><span class="legend-dot" style="background:${color};"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHTML(cat)}</span></span>
+          <span class="tabular" style="white-space:nowrap;"><span style="color:var(--text-muted); margin-right:6px;">${pct}%</span><strong>${formatCurrency(amt)}</strong></span>
+        </li>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="donut-wrap">
+          <svg width="152" height="152" viewBox="0 0 152 152" role="img" aria-label="Despesas por categoria">
+            <circle cx="76" cy="76" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="18"></circle>
+            ${circles}
+          </svg>
+          <div class="donut-center">
+            <span class="donut-center-label">Total saídas</span>
+            <span class="donut-center-val tabular">${formatCurrency(grand)}</span>
+          </div>
+        </div>
+        <ul class="legend-list">${legend}</ul>
+      `;
+    }
+
+    function renderTable(monthTxs) {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const catFilter = document.getElementById('categoryFilter').value;
+      const filtered = monthTxs.filter(t => {
+        const matchQ = !q || (t.description || '').toLowerCase().includes(q) || (t.requester || '').toLowerCase().includes(q);
+        const matchT = typeFilter === 'ALL' || t.type === typeFilter;
+        const matchC = catFilter === 'ALL' || t.category === catFilter;
+        return matchQ && matchT && matchC;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      document.getElementById('txCountBadge').textContent = `${filtered.length} registro(s)`;
+      const tbody = document.getElementById('txTableBody');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        empty.innerHTML = `<p style="margin:0 0 6px 0; font-weight:600; color:var(--text-primary);">Nenhuma movimentação encontrada</p><p style="margin:0; font-size:12px;">Ajuste os filtros acima ou clique em "+ Nova Movimentação".</p>`;
+        return;
+      }
+
+      empty.style.display = 'none';
+      tbody.innerHTML = filtered.map(t => {
+        const isOut = t.type === 'OUT';
+        const st = getEffStatus(t);
+        const selectClass = st === 'PENDING' ? 'reimb-select pending' : st === 'PAID' ? 'reimb-select paid' : 'reimb-select';
+        const receiptHtml = t.receipt
+          ? `<button type="button" class="btn btn-soft" onclick="viewReceipt('${escapeHTML(t.id)}')">Ver nota</button>`
+          : (isOut ? `<span class="text-amber" style="font-size:12px; font-weight:600;">Pendente</span>` : `<span style="color:#94a3b8; font-size:12px;">N/A</span>`);
+
+        const reimbSelect = isOut ? `<select class="${selectClass}" aria-label="Reembolso" onchange="updateReimbursement('${escapeHTML(t.id)}', this.value)">
+          ${Object.entries(REIMB_LABELS).map(([k, v]) => `<option value="${k}"${k === st ? ' selected' : ''}>${v}</option>`).join('')}
+        </select>` : '';
+
+        return `<tr>
+          <td class="tabular" style="white-space:nowrap;">${formatDateBR(t.date)}</td>
+          <td class="fw-600">${escapeHTML(t.description)}</td>
+          <td style="white-space:nowrap;">${escapeHTML(t.category)}</td>
+          <td style="white-space:nowrap;">${escapeHTML(t.requester)}</td>
+          <td class="text-right tabular ${isOut ? 'text-rose' : 'text-emerald'}" style="white-space:nowrap; font-weight:600;">${isOut ? '−' : '+'} ${formatCurrency(t.amount)}</td>
+          <td class="text-center" style="white-space:nowrap;">${receiptHtml}</td>
+          <td class="text-right" style="white-space:nowrap;">
+            <div style="display:inline-flex; align-items:center; gap:6px;">
+              ${reimbSelect}
+              <button type="button" class="btn-icon" title="Editar" onclick="editTransaction('${escapeHTML(t.id)}')">&#9998;</button>
+              <button type="button" class="btn-icon danger" title="Excluir" onclick="deleteTransaction('${escapeHTML(t.id)}')">&#128465;</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function setFormType(type) {
+      formType = type;
+      document.getElementById('btnTypeOut').className = 'type-btn' + (type === 'OUT' ? ' active-out' : '');
+      document.getElementById('btnTypeIn').className = 'type-btn' + (type === 'IN' ? ' active-in' : '');
+      const cat = document.getElementById('formCategory');
+      const reimbWrap = document.getElementById('reimbursementFieldWrap');
+      if (type === 'IN') {
+        cat.innerHTML = '<option value="Aporte/Reembolso">Aporte/Reembolso</option>';
+        cat.disabled = true;
+        reimbWrap.style.display = 'none';
+      } else {
+        cat.innerHTML = `
+          <option value="Alimentação">Alimentação</option>
+          <option value="Copa">Copa</option>
+          <option value="Transporte/Combustível">Transporte/Combustível</option>
+          <option value="Material de Escritório">Material de Escritório</option>
+          <option value="Manutenção/Serviços">Manutenção/Serviços</option>
+          <option value="Correios/Logística">Correios/Logística</option>
+          <option value="Fundo Complementar">Fundo Complementar</option>
+          <option value="Outros">Outros</option>`;
+        cat.disabled = false;
+        reimbWrap.style.display = 'block';
+      }
+    }
+
+    function openTransactionModal() {
+      document.getElementById('editId').value = '';
+      document.getElementById('txModalTitle').textContent = 'Nova movimentação';
+      document.getElementById('formDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('formAmount').value = '';
+      document.getElementById('formDescription').value = '';
+      document.getElementById('formRequester').value = '';
+      document.getElementById('formReimbursement').value = 'UNREVIEWED';
+      setFormType('OUT');
+      clearReceipt();
+      openModal('transactionModal');
+    }
+
+    function editTransaction(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('editId').value = tx.id;
+      document.getElementById('txModalTitle').textContent = 'Editar movimentação';
+      setFormType(tx.type);
+      document.getElementById('formDate').value = tx.date;
+      document.getElementById('formAmount').value = tx.amount;
+      document.getElementById('formDescription').value = tx.description;
+      if (tx.type === 'OUT') document.getElementById('formCategory').value = tx.category;
+      document.getElementById('formRequester').value = tx.requester;
+      document.getElementById('formReimbursement').value = getEffStatus(tx);
+      pendingReceipt = tx.receipt || null;
+      syncReceiptChip();
+      openModal('transactionModal');
+    }
+
+    function handleReceiptUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('O arquivo excede o limite de 3 MB.', true);
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingReceipt = {
+          name: file.name,
+          type: file.type === 'application/pdf' ? 'pdf' : 'image',
+          data: String(reader.result || '')
+        };
+        syncReceiptChip();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearReceipt() {
+      pendingReceipt = null;
+      document.getElementById('formReceiptInput').value = '';
+      syncReceiptChip();
+    }
+
+    function syncReceiptChip() {
+      const dz = document.getElementById('dropzoneLabel');
+      const chip = document.getElementById('receiptPreviewChip');
+      if (pendingReceipt) {
+        dz.style.display = 'none';
+        chip.style.display = 'flex';
+        document.getElementById('receiptPreviewName').textContent = pendingReceipt.name;
+      } else {
+        dz.style.display = 'block';
+        chip.style.display = 'none';
+      }
+    }
+
+    function submitTransaction(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const amount = parseFloat(document.getElementById('formAmount').value);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        showToast('Informe um valor maior que zero.', true);
+        return;
+      }
+      const tx = {
+        id: editId || ('tx-' + Date.now() + '-' + Math.random().toString(16).slice(2, 6)),
+        date: document.getElementById('formDate').value,
+        type: formType,
+        amount,
+        description: document.getElementById('formDescription').value.trim(),
+        category: formType === 'IN' ? 'Aporte/Reembolso' : document.getElementById('formCategory').value,
+        requester: document.getElementById('formRequester').value.trim(),
+        reimbursementStatus: formType === 'OUT' ? document.getElementById('formReimbursement').value : 'NOT_APPLICABLE',
+        receipt: pendingReceipt
+      };
+
+      const idx = state.transactions.findIndex(t => t.id === tx.id);
+      if (idx >= 0) state.transactions[idx] = tx;
+      else state.transactions.unshift(tx);
+
+      saveState();
+      closeModal('transactionModal');
+      renderAll();
+      showToast('Movimentação registrada. Sincronizando…');
+    }
+
+    function updateReimbursement(id, status) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      tx.reimbursementStatus = status;
+      saveState();
+      renderAll();
+      showToast('Situação do reembolso atualizada.');
+    }
+
+    function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+      showToast('Movimentação excluída.');
+    }
+
+    function viewReceipt(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx || !tx.receipt) return;
+      document.getElementById('receiptModalTitle').textContent = `Comprovante: ${tx.description}`;
+      const dl = document.getElementById('receiptDownloadLink');
+      dl.href = tx.receipt.data;
+      dl.download = tx.receipt.name;
+      const body = document.getElementById('receiptViewerBody');
+      if (tx.receipt.type === 'pdf') {
+        body.innerHTML = `<embed src="${escapeHTML(tx.receipt.data)}" type="application/pdf" style="width:100%; height:480px; border-radius:8px;" />`;
+      } else {
+        body.innerHTML = `<img src="${escapeHTML(tx.receipt.data)}" alt="Comprovante" style="max-height:500px; max-width:100%; border-radius:8px; border:1px solid var(--border);" />`;
+      }
+      openModal('receiptViewerModal');
+    }
+
+    function buildReportHTML() {
+      const selectedMonth = document.getElementById('monthFilter').value;
+      const closingDate = document.getElementById('closingDateInput').value || new Date().toISOString().slice(0, 10);
+      const responsible = document.getElementById('closingResponsibleInput').value.trim() || 'Responsável pelo Fundo Fixo';
+      const monthTxs = getMonthTransactions().slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      let totalIn = 0, totalOut = 0, reimbPaid = 0, reimbPending = 0;
+      monthTxs.forEach(t => {
+        const v = t.amount || 0;
+        if (t.type === 'IN') totalIn += v;
+        else {
+          totalOut += v;
+          const st = getEffStatus(t);
+          if (st === 'PAID') reimbPaid += v;
+          if (st === 'PENDING') reimbPending += v;
+        }
+      });
+
+      const totalCeiling = (state.fundLimit || 0) + (state.fundComplement || 0);
+      const balance = totalCeiling - totalOut;
+
+      const rows = monthTxs.length === 0
+        ? `<tr><td colspan="7" style="padding:14px; border:1px solid #cbd5e1; text-align:center; color:#64748b;">Nenhuma movimentação registrada neste período.</td></tr>`
+        : monthTxs.map(t => `
+          <tr>
+            <td style="padding:6px; border:1px solid #cbd5e1; font-family:monospace;">${formatDateBR(t.date)}</td>
+            <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHTML(t.description)}</td>
+            <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHTML(t.category)}</td>
+            <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHTML(t.requester)}</td>
+            <td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${t.receipt ? 'Anexado' : (t.type === 'OUT' ? 'Pendente' : 'N/A')}</td>
+            <td style="padding:6px; border:1px solid #cbd5e1;">${t.type === 'OUT' ? REIMB_LABELS[getEffStatus(t)] : 'Não se aplica'}</td>
+            <td style="padding:6px; border:1px solid #cbd5e1; text-align:right; font-weight:700; font-family:monospace; color:${t.type === 'OUT' ? '#be123c' : '#047857'};">${t.type === 'OUT' ? '-' : '+'} ${formatCurrency(t.amount)}</td>
+          </tr>`).join('');
+
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #003d7a; padding-bottom:12px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            ${getReportLogoHTML()}
+            <div>
+              <h2 style="margin:0; font-size:15px; color:#003d7a;">RELATÓRIO DE PRESTAÇÃO DE CONTAS — FUNDO FIXO (ACB)</h2>
+              <p style="margin:4px 0 0 0; font-size:11px; color:#475569;">Mês de Referência: <strong>${escapeHTML(formatMonthLabel(selectedMonth))}</strong> | Fechamento: <strong>${formatDateBR(closingDate)}</strong></p>
+            </div>
+          </div>
+          <div style="text-align:right; font-size:11px; color:#64748b;">
+            <div>Associação Comercial da Bahia</div>
+            <div>Emissão: ${formatDateBR(new Date().toISOString().slice(0, 10))}</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px;">
+          <div style="border:1px solid #cbd5e1; padding:8px; border-radius:6px; background:#f8fafc;"><span style="font-size:10px; color:#64748b; display:block;">Teto Operacional</span><strong style="font-size:13px; font-family:monospace;">${formatCurrency(totalCeiling)}</strong></div>
+          <div style="border:1px solid #cbd5e1; padding:8px; border-radius:6px; background:#f8fafc;"><span style="font-size:10px; color:#64748b; display:block;">Entradas / Aportes</span><strong style="font-size:13px; font-family:monospace; color:#047857;">${formatCurrency(totalIn)}</strong></div>
+          <div style="border:1px solid #cbd5e1; padding:8px; border-radius:6px; background:#f8fafc;"><span style="font-size:10px; color:#64748b; display:block;">Despesas Realizadas</span><strong style="font-size:13px; font-family:monospace; color:#be123c;">${formatCurrency(totalOut)}</strong></div>
+          <div style="border:1px solid #cbd5e1; padding:8px; border-radius:6px; background:#f8fafc;"><span style="font-size:10px; color:#64748b; display:block;">Saldo Disponível</span><strong style="font-size:13px; font-family:monospace; color:#003d7a;">${formatCurrency(balance)}</strong></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:16px;">
+          <div style="border:1px solid #a7f3d0; padding:8px 10px; border-radius:6px; background:#ecfdf5; display:flex; justify-content:space-between;"><span>Reembolsado aos Funcionários</span><strong style="font-family:monospace; color:#065f46;">${formatCurrency(reimbPaid)}</strong></div>
+          <div style="border:1px solid #fde68a; padding:8px 10px; border-radius:6px; background:#fffbeb; display:flex; justify-content:space-between;"><span>A Reembolsar aos Funcionários</span><strong style="font-family:monospace; color:#92400e;">${formatCurrency(reimbPending)}</strong></div>
+        </div>
+
+        <table style="width:100%; border-collapse:collapse; font-size:11px; text-align:left;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              <th style="padding:6px; border:1px solid #cbd5e1;">Data</th>
+              <th style="padding:6px; border:1px solid #cbd5e1;">Descrição / Estabelecimento</th>
+              <th style="padding:6px; border:1px solid #cbd5e1;">Categoria</th>
+              <th style="padding:6px; border:1px solid #cbd5e1;">Solicitante</th>
+              <th style="padding:6px; border:1px solid #cbd5e1; text-align:center;">Anexo</th>
+              <th style="padding:6px; border:1px solid #cbd5e1;">Reembolso</th>
+              <th style="padding:6px; border:1px solid #cbd5e1; text-align:right;">Valor (R$)</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+
+        <div style="margin-top:42px; display:flex; justify-content:space-around; text-align:center; font-size:11px;">
+          <div style="width:220px; border-top:1px solid #475569; padding-top:6px;">
+            <strong>${escapeHTML(responsible)}</strong><br />
+            <span style="color:#64748b;">Responsável pelo Fundo Fixo</span>
+          </div>
+          <div style="width:220px; border-top:1px solid #475569; padding-top:6px;">
+            <strong>Aprovação Financeira</strong><br />
+            <span style="color:#64748b;">Departamento de Controladoria</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPrintModal() {
+      document.getElementById('closingDateInput').value = new Date().toISOString().slice(0, 10);
+      renderPrintPreview();
+      openModal('printModal');
+    }
+
+    function renderPrintPreview() {
+      const html = buildReportHTML();
+      document.getElementById('a4PreviewSheet').innerHTML = html;
+      document.getElementById('printableReport').innerHTML = html;
+    }
+
+    function triggerPrint() {
+      renderPrintPreview();
+      closeModal('printModal');
+      try {
+        window.print();
+      } catch {
+        showToast('Use Ctrl+P no navegador para imprimir ou salvar como PDF.', true);
+      }
+    }
+
+    function exportCSV() {
+      if (!state.transactions.length) {
+        showToast('Não há movimentações para exportar.', true);
+        return;
+      }
+      const header = 'ID,Data,Tipo,Descricao,Categoria,Solicitante,Valor,TemAnexo,ReembolsoFuncionario\n';
+      const rows = state.transactions.map(t => [
+        t.id,
+        t.date,
+        t.type === 'IN' ? 'Entrada' : 'Saida',
+        `"${(t.description || '').replace(/"/g, '""')}"`,
+        `"${t.category || ''}"`,
+        `"${(t.requester || '').replace(/"/g, '""')}"`,
+        (t.amount || 0).toFixed(2),
+        t.receipt ? 'Sim' : 'Nao',
+        t.type === 'OUT' ? REIMB_LABELS[getEffStatus(t)] : 'Não se aplica'
+      ].join(',')).join('\n');
+
+      const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fundo_fixo_acb_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Planilha CSV exportada.');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fundo_fixo_acb_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      closeModal('backupModal');
+      showToast('Backup JSON exportado.');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (!Array.isArray(parsed.transactions) || !Number.isFinite(parsed.fundLimit)) throw new Error();
+          state = {
+            fundLimit: parsed.fundLimit,
+            fundComplement: Number(parsed.fundComplement) || 0,
+            transactions: parsed.transactions
+          };
+          saveState();
+          renderAll();
+          closeModal('backupModal');
+          showToast('Backup carregado. Sincronizando…');
+        } catch {
+          showToast('Arquivo JSON inválido.', true);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      state = getDefaultState();
+      saveState();
+      document.getElementById('monthFilter').value = '2026-11';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'ALL';
+      setTypeFilter('ALL');
+      closeModal('backupModal');
+      showToast('Dados de demonstração restaurados.');
+    }
+
+    // Boot
+    (function init() {
+      renderLogoSlots();
+      document.getElementById('monthFilter').value = '2026-11';
+      renderAll();
+    })();
+  </script>
+  <script src="/sync.js"></script>
+</body>
+</html>
