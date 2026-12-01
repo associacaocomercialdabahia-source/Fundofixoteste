@@ -389,62 +389,17 @@ export default function App() {
     }
   };
 
-  const handleBrowserPrint = async () => {
-    let beforePrintFired = false;
-    const onBeforePrint = () => {
-      beforePrintFired = true;
-    };
-
-    window.addEventListener('beforeprint', onBeforePrint);
-    const startTime = performance.now();
-
+  const handleBrowserPrint = () => {
+    // A impressão é acionada diretamente pelo navegador, sem heurística de tempo.
+    // O relatório dedicado é exibido pelas regras CSS de @media print.
     try {
       window.print();
-    } catch {
-      window.removeEventListener('beforeprint', onBeforePrint);
-      await generateClosingPdf({
-        selectedMonth,
-        closingDate,
-        closingResponsible:
-          closingResponsible.trim() || 'Responsável pelo Fundo Fixo',
-        totalCeiling: metrics.totalCeiling,
-        totalInflows: metrics.totalIn,
-        totalOutflows: metrics.totalOut,
-        finalBalance: metrics.currentBalance,
-        reimbursedPaid: metrics.reimbursedPaid,
-        reimbursedPending: metrics.reimbursedPending,
-        transactions: monthTransactions,
-      });
       setPrintModalOpen(false);
+    } catch (err) {
       showToast(
-        'Impressão direta indisponível neste navegador; o PDF A4 foi baixado para impressão.'
+        'Não foi possível abrir a impressão. Utilize o botão Baixar PDF.',
+        true
       );
-      return;
-    }
-
-    const elapsed = performance.now() - startTime;
-    window.removeEventListener('beforeprint', onBeforePrint);
-
-    if (!beforePrintFired && elapsed < 100) {
-      await generateClosingPdf({
-        selectedMonth,
-        closingDate,
-        closingResponsible:
-          closingResponsible.trim() || 'Responsável pelo Fundo Fixo',
-        totalCeiling: metrics.totalCeiling,
-        totalInflows: metrics.totalIn,
-        totalOutflows: metrics.totalOut,
-        finalBalance: metrics.currentBalance,
-        reimbursedPaid: metrics.reimbursedPaid,
-        reimbursedPending: metrics.reimbursedPending,
-        transactions: monthTransactions,
-      });
-      setPrintModalOpen(false);
-      showToast(
-        'O modo preview bloqueou a janela de impressão; o PDF A4 foi gerado e baixado para você imprimir.'
-      );
-    } else {
-      setPrintModalOpen(false);
     }
   };
 
