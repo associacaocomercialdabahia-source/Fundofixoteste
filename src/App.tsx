@@ -79,14 +79,18 @@ export default function App() {
       throw new Error('Não foi possível carregar os dados do fundo fixo.');
     }
     const data = (await res.json()) as FundData;
+    // Os limites são carregados separadamente por competência mensal.
+    setTransactions(data.transactions || []);
+  }, []);
+
+  useEffect(() => {
     const savedSettings = selectedMonth ? monthlySettings[selectedMonth] : undefined;
-    const monthLimit = savedSettings?.fundLimit ?? data.fundLimit;
-    const monthComplement = savedSettings?.fundComplement ?? data.fundComplement;
+    const monthLimit = savedSettings?.fundLimit ?? 2000;
+    const monthComplement = savedSettings?.fundComplement ?? 500;
     setFundLimit(monthLimit);
     setFundComplement(monthComplement);
     setLimitInput(monthLimit.toFixed(2));
     setComplementInput(monthComplement.toFixed(2));
-    setTransactions(data.transactions || []);
   }, [selectedMonth, monthlySettings]);
 
   useEffect(() => {
