@@ -35,6 +35,13 @@ export default function App() {
 
   // Filters
   const [selectedMonth, setSelectedMonth] = useState<string>('2026-11');
+  const [monthlySettings, setMonthlySettings] = useState<Record<string, { fundLimit: number; fundComplement: number }>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('acb-fund-monthly-settings') || '{}');
+    } catch {
+      return {};
+    }
+  });
   const [search, setSearch] = useState<string>('');
   const [typeFilter, setTypeFilter] = useState<'ALL' | 'OUT' | 'IN'>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
@@ -72,12 +79,15 @@ export default function App() {
       throw new Error('Não foi possível carregar os dados do fundo fixo.');
     }
     const data = (await res.json()) as FundData;
-    setFundLimit(data.fundLimit);
-    setFundComplement(data.fundComplement);
-    setLimitInput(data.fundLimit.toFixed(2));
-    setComplementInput(data.fundComplement.toFixed(2));
+    const savedSettings = selectedMonth ? monthlySettings[selectedMonth] : undefined;
+    const monthLimit = savedSettings?.fundLimit ?? data.fundLimit;
+    const monthComplement = savedSettings?.fundComplement ?? data.fundComplement;
+    setFundLimit(monthLimit);
+    setFundComplement(monthComplement);
+    setLimitInput(monthLimit.toFixed(2));
+    setComplementInput(monthComplement.toFixed(2));
     setTransactions(data.transactions || []);
-  }, []);
+  }, [selectedMonth, monthlySettings]);
 
   useEffect(() => {
     let active = true;
@@ -144,20 +154,25 @@ export default function App() {
       return;
     }
 
+    if (!selectedMonth) {
+      showToast('Selecione um mês específico para salvar os valores.', true);
+      return;
+    }
+
     setSaving(true);
     try {
-      const res = await fetch('/api/fund', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'settings',
+      const nextSettings = {
+        ...monthlySettings,
+        [selectedMonth]: {
           fundLimit: nextLimit,
           fundComplement: nextComplement,
-        }),
-      });
-      if (!res.ok) throw new Error('Falha ao salvar os limites do fundo.');
-      await loadFundData();
-      showToast('Limites do teto atualizados.');
+        },
+      };
+      localStorage.setItem('acb-fund-monthly-settings', JSON.stringify(nextSettings));
+      setMonthlySettings(nextSettings);
+      setFundLimit(nextLimit);
+      setFundComplement(nextComplement);
+      showToast('Valores salvos para este mês. Os demais meses foram preservados.');
     } catch (err) {
       showToast(
         err instanceof Error ? err.message : 'Erro ao atualizar limites.',
@@ -254,6 +269,7 @@ export default function App() {
     const payload: FundData = {
       fundLimit,
       fundComplement,
+      monthlySettings,
       transactions,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -283,15 +299,10 @@ export default function App() {
           body: JSON.stringify({ id: prepared.id, transaction: prepared }),
         });
       }
-      await fetch('/api/fund', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'settings',
-          fundLimit: data.fundLimit,
-          fundComplement: data.fundComplement,
-        }),
-      });
+      if (data.monthlySettings) {
+        localStorage.setItem('acb-fund-monthly-settings', JSON.stringify(data.monthlySettings));
+        setMonthlySettings(data.monthlySettings);
+      }
       await loadFundData();
       showToast('Backup importado e sincronizado.');
     } catch {
@@ -307,6 +318,8 @@ export default function App() {
       const res = await fetch('/api/fund/reset', { method: 'POST' });
       if (!res.ok) throw new Error('Falha ao restaurar demonstração.');
       await loadFundData();
+      localStorage.removeItem('acb-fund-monthly-settings');
+      setMonthlySettings({});
       setSelectedMonth('2026-11');
       setSearch('');
       setTypeFilter('ALL');
