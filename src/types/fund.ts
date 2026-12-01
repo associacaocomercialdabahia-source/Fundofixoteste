@@ -27,6 +27,7 @@ export interface Transaction {
 export interface FundData {
   fundLimit: number;
   fundComplement: number;
+  monthlySettings?: Record<string, { fundLimit: number; fundComplement: number }>;
   transactions: Transaction[];
 }
 
